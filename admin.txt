@@ -1,0 +1,177 @@
+                                                                                    <!--ADMIN.JS>
+<div class="login-container" style="
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                min-height: 80vh;
+                animation: fadeIn 0.6s ease;
+            ">
+                <div class="login-box" style="
+                    background: white;
+                    padding: 3rem;
+                    border-radius: 15px;
+                    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+                    width: 100%;
+                    max-width: 400px;
+                    text-align: center;
+                ">
+                    <div style="margin-bottom: 2rem;">
+                        <i class="fas fa-lock" style="
+                            font-size: 3rem;
+                            color: #667eea;
+                            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                            -webkit-background-clip: text;
+                            -webkit-text-fill-color: transparent;
+                        "></i>
+                        <h2 style="
+                            margin: 1rem 0;
+                            color: #333;
+                            font-size: 1.8rem;
+                        ">Admin Access</h2>
+                        <p style="color: #666; margin-bottom: 1rem;">Enter password to access admin panel</p>
+                        <div class="demo-credentials" style="
+                            background: #f8f9fa;
+                            padding: 1rem;
+                            border-radius: 8px;
+                            margin: 1rem 0;
+                            font-size: 0.9rem;
+                        ">
+                            <p><strong>Demo Password:</strong> admin123</p>
+                            <p style="color: #666; margin-top: 0.5rem;">
+                                <i class="fas fa-info-circle"></i> 
+                                Quick access: admin.html?admin=admin123
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <form id="loginForm" style="text-align: left;">
+                        <div class="form-group" style="margin-bottom: 1.5rem;">
+                            <label for="password" style="
+                                display: block;
+                                margin-bottom: 0.5rem;
+                                font-weight: 500;
+                                color: #333;
+                            ">Password</label>
+                            <input type="password" id="password" placeholder="Enter admin password" style="
+                                width: 100%;
+                                padding: 1rem;
+                                border: 2px solid #e0e0e0;
+                                border-radius: 8px;
+                                font-family: inherit;
+                                transition: all 0.3s ease;
+                                font-size: 1rem;
+                            " required>
+                        </div>
+                        
+                        <button type="submit" style="
+                            width: 100%;
+                            padding: 1rem;
+                            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                            color: white;
+                            border: none;
+                            border-radius: 8px;
+                            font-size: 1.1rem;
+                            font-weight: 600;
+                            cursor: pointer;
+                            transition: all 0.3s ease;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            gap: 10px;
+                        ">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Login to Admin Panel
+                        </button>
+                    </form>
+                    
+                    <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #e0e0e0;">
+                        <a href="index.html" style="
+                            color: #667eea;
+                            text-decoration: none;
+                            font-size: 0.9rem;
+                            display: inline-flex;
+                            align-items: center;
+                            gap: 5px;
+                        ">
+                            <i class="fas fa-arrow-left"></i>
+                            Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+
+
+
+
+
+
+<div class="admin-course-item" style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 1rem;
+                background: #f8f9fa;
+                border-radius: 8px;
+                margin-bottom: 1rem;
+                transition: all 0.3s ease;
+                animation: fadeInUp 0.5s ease;
+            ">
+                <div class="admin-course-info" style="display: flex; align-items: center; gap: 1rem;">
+                    <img src="${course.image}" alt="${course.title}" style="
+                        width: 60px;
+                        height: 60px;
+                        object-fit: cover;
+                        border-radius: 8px;
+                        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+                    ">
+                    <div>
+                        <h4 style="margin-bottom: 0.3rem; color: #333;">${course.title}</h4>
+                        <p style="color: #666; font-size: 0.9rem;">
+                            <span style="color: #667eea; font-weight: 600;">$${course.price}</span> • 
+                            <span style="text-transform: capitalize;">${course.category}</span>
+                        </p>
+                        <p style="color: #999; font-size: 0.8rem;">
+                            <i class="far fa-clock"></i> 
+                            Added: ${new Date(course.createdAt).toLocaleDateString()}
+                        </p>
+                    </div>
+                </div>
+                <div class="admin-course-actions" style="display: flex; gap: 0.5rem;">
+                    <button onclick="adminPanel.editCourse(${course.id})" class="btn-edit" style="
+                        padding: 0.5rem 1rem;
+                        background: #4CAF50;
+                        color: white;
+                        border: none;
+                        border-radius: 5px;
+                        cursor: pointer;
+                        transition: all 0.3s ease;
+                        display: flex;
+                        align-items: center;
+                        gap: 5px;
+                    ">
+                        <i class="fas fa-edit"></i>
+                        Edit
+                    </button>
+                    <button onclick="adminPanel.deleteCourse(${course.id})" class="btn-delete" style="
+                        padding: 0.5rem 1rem;
+                        background: #f44336;
+                        color: white;
+                        border: none;
+                        border-radius: 5px;
+                        cursor: pointer;
+                        transition: all 0.3s ease;
+                        display: flex;
+                        align-items: center;
+                        gap: 5px;
+                    ">
+                        <i class="fas fa-trash"></i>
+                        Delete
+                    </button>
+                </div>
+            </div>
+
